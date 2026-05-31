@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.OrganizationController">
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2E7D32;" text="إدارة المنظمات" />
+        <Region HBox.hgrow="ALWAYS" />
+        <TextField fx:id="searchField" onKeyReleased="#search" prefWidth="200" promptText="بحث..." />
+    </HBox>
+    
+    <TableView fx:id="orgTable" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="60" text="الرقم" />
+            <TableColumn fx:id="colName" prefWidth="200" text="اسم المنظمة" />
+            <TableColumn fx:id="colType" prefWidth="150" text="النوع" />
+            <TableColumn fx:id="colContact" prefWidth="200" text="معلومات الاتصال" />
+        </columns>
+    </TableView>
+    
+    <TitledPane animated="false" text="بيانات المنظمة">
+        <GridPane hgap="15" vgap="15" style="-fx-padding: 20;">
+            <Label text="اسم المنظمة:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250" />
+            
+            <Label text="النوع:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="typeField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250" />
+            
+            <Label text="معلومات الاتصال:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="contactField" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250" />
+            
+            <HBox spacing="10" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                <Button fx:id="addButton" onAction="#addOrganization" style="-fx-background-color: #4CAF50;" text="إضافة" />
+                <Button fx:id="updateButton" onAction="#updateOrganization" disable="true" style="-fx-background-color: #2196F3;" text="تعديل" />
+                <Button fx:id="deleteButton" onAction="#deleteOrganization" disable="true" style="-fx-background-color: #f44336;" text="حذف" />
+                <Button fx:id="resetButton" onAction="#resetForm" style="-fx-background-color: #FF9800;" text="إعادة تعيين" />
+                <Button fx:id="refreshButton" onAction="#refresh" style="-fx-background-color: #9C27B0;" text="تحديث" />
+            </HBox>
+        </GridPane>
+    </TitledPane>
+</VBox>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AidDistributionController">
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #9C27B0;" text="سجل توزيع المساعدات" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label text="تصفية حسب المنظمة:" />
+        <ComboBox fx:id="orgFilterCombo" onAction="#filterByOrganization" prefWidth="200" />
+        <Button onAction="#refresh" style="-fx-background-color: #9C27B0; -fx-text-fill: white;" text="تحديث" />
+    </HBox>
+    
+    <TableView fx:id="distributionTable" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="50" text="الرقم" />
+            <TableColumn fx:id="colFamilyName" prefWidth="150" text="اسم العائلة" />
+            <TableColumn fx:id="colOrganizationName" prefWidth="150" text="المنظمة" />
+            <TableColumn fx:id="colUserName" prefWidth="120" text="الموظف" />
+            <TableColumn fx:id="colAidType" prefWidth="120" text="نوع المساعدة" />
+            <TableColumn fx:id="colDistributionDate" prefWidth="120" text="تاريخ التوزيع" />
+            <TableColumn fx:id="colNotes" prefWidth="200" text="ملاحظات" />
+        </columns>
+    </TableView>
+</VBox>

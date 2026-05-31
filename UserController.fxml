@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.UserController">
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2196F3;" text="إدارة المستخدمين" />
+        <Region HBox.hgrow="ALWAYS" />
+        <TextField fx:id="searchField" onKeyReleased="#search" prefWidth="200" promptText="بحث..." />
+    </HBox>
+    
+    <TableView fx:id="userTable" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="50" text="الرقم" />
+            <TableColumn fx:id="colFullName" prefWidth="150" text="الاسم الكامل" />
+            <TableColumn fx:id="colUsername" prefWidth="120" text="اسم المستخدم" />
+            <TableColumn fx:id="colEmail" prefWidth="180" text="البريد الإلكتروني" />
+            <TableColumn fx:id="colRole" prefWidth="100" text="الدور" />
+            <TableColumn fx:id="colOrgName" prefWidth="150" text="المنظمة" />
+        </columns>
+    </TableView>
+    
+    <TitledPane animated="false" text="بيانات المستخدم">
+        <GridPane hgap="15" vgap="15" style="-fx-padding: 20;">
+            <Label text="الاسم الكامل:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="fullNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200" />
+            
+            <Label text="اسم المستخدم:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="usernameField" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="200" />
+            
+            <Label text="كلمة المرور:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200" />
+            
+            <Label text="البريد الإلكتروني:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="emailField" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="200" />
+            
+            <Label text="الدور:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <ComboBox fx:id="roleCombo" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200" />
+            
+            <Label text="المنظمة:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <ComboBox fx:id="orgCombo" GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="200" />
+            
+            <Label text="الصورة:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <TextField fx:id="photoField" editable="false" prefWidth="150" />
+                <Button onAction="#choosePhoto" text="اختيار صورة" />
+            </HBox>
+            
+            <HBox spacing="10" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="4">
+                <Button fx:id="addButton" onAction="#addUser" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="إضافة" />
+                <Button fx:id="updateButton" onAction="#updateUser" disable="true" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="تعديل" />
+                <Button fx:id="deleteButton" onAction="#deleteUser" disable="true" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="حذف" />
+                <Button fx:id="resetButton" onAction="#resetForm" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="إعادة تعيين" />
+                <Button fx:id="refreshButton" onAction="#refresh" style="-fx-background-color: #9C27B0; -fx-text-fill: white;" text="تحديث" />
+            </HBox>
+        </GridPane>
+    </TitledPane>
+</VBox>

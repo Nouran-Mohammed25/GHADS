@@ -1,0 +1,64 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-base: #1e1e1e;
+    -fx-background: #121212;
+    -fx-control-inner-background: #2d2d2d;
+}
+
+.label {
+    -fx-text-fill: #e0e0e0;
+}
+
+.button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 5px;
+}
+
+.button:hover {
+    -fx-background-color: #45a049;
+}
+
+.table-view {
+    -fx-background-color: #2d2d2d;
+    -fx-border-color: #444444;
+}
+
+.table-view .column-header {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+}
+
+.table-row-cell {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #e0e0e0;
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-background-color: #3d3d3d;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-color: #555555;
+    -fx-border-radius: 5px;
+    -fx-padding: 8px;
+}
+
+.menu-bar {
+    -fx-background-color: #2d2d2d;
+}
+
+.menu .label {
+    -fx-text-fill: #e0e0e0;
+}
+
+.dashboard-card {
+    -fx-background-color: #4CAF50;
+    -fx-background-radius: 10px;
+    -fx-padding: 20px;
+}
+
+.dashboard-card .label {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+}

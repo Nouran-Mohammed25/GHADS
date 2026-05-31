@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ProfileController">
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1976D2;" text="ملفي الشخصي" />
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+    
+    <HBox spacing="30" alignment="TOP_CENTER">
+        <VBox spacing="10" alignment="CENTER">
+            <Circle fx:id="profileImage" radius="80" fill="#cccccc" stroke="#1976D2" strokeWidth="3" />
+            <Button onAction="#choosePhoto" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="تغيير الصورة" />
+        </VBox>
+        
+        <GridPane hgap="15" vgap="15">
+            <Label text="الاسم الكامل:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="fullNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250" />
+            
+            <Label text="اسم المستخدم:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="usernameField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250" />
+            
+            <Label text="البريد الإلكتروني:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250" />
+            
+            <Label text="الدور:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="roleField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250" />
+            
+            <Label text="المنظمة:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <TextField fx:id="orgField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="250" />
+            
+            <HBox spacing="10" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.columnSpan="2">
+                <Button onAction="#updateProfile" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="💾 حفظ التغييرات" />
+                <Button onAction="#refresh" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="🔄 تحديث" />
+            </HBox>
+        </GridPane>
+    </HBox>
+</VBox>

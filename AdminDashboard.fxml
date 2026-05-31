@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AdminDashboardController">
+    
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="ملف">
+                    <MenuItem onAction="#logout" text="تسجيل خروج" />
+                    <SeparatorMenuItem />
+                    <MenuItem onAction="#logout" text="خروج" />
+                </Menu>
+                <Menu text="عرض">
+                    <Menu text="حجم الخط">
+                        <MenuItem text="صغير" />
+                        <MenuItem text="متوسط" />
+                        <MenuItem text="كبير" />
+                    </Menu>
+                    <Menu text="لون الخلفية">
+                        <MenuItem text="فاتح" />
+                        <MenuItem text="داكن" />
+                    </Menu>
+                </Menu>
+                <Menu text="مساعدة">
+                    <MenuItem onAction="#showAbout" text="عن البرنامج" />
+                </Menu>
+            </MenuBar>
+            
+            <HBox alignment="CENTER" spacing="10" style="-fx-background-color: #2E7D32; -fx-padding: 10;">
+                <Label fx:id="welcomeLabel" style="-fx-text-fill: white; -fx-font-size: 14;" text="" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#logout" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="تسجيل خروج" />
+            </HBox>
+        </VBox>
+    </top>
+    
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #333; -fx-padding: 20;" prefWidth="200">
+            <Button onAction="#showOrganizations" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left;" text="🏢 المنظمات" prefWidth="160" />
+            <Button onAction="#showUsers" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left;" text="👥 المستخدمين" prefWidth="160" />
+            <Button onAction="#showFamilies" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left;" text="👨‍👩‍👧‍👦 العائلات" prefWidth="160" />
+            <Button onAction="#showAidDistributions" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left;" text="🎁 المساعدات" prefWidth="160" />
+            <Button onAction="#showChangePassword" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left;" text="🔑 تغيير كلمة المرور" prefWidth="160" />
+        </VBox>
+    </left>
+    
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 30;">
+            <Label style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2E7D32;" text="لوحة تحكم المدير" />
+            
+            <GridPane hgap="20" vgap="20" alignment="CENTER">
+                <children>
+                    <VBox styleClass="dashboard-card" style="-fx-background-color: #4CAF50; -fx-background-radius: 10; -fx-padding: 20;" prefWidth="180" alignment="CENTER">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 28; -fx-font-weight: bold;" text="0" fx:id="totalOrgsLabel" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 14;" text="المنظمات" />
+                    </VBox>
+                    <VBox styleClass="dashboard-card" style="-fx-background-color: #2196F3; -fx-background-radius: 10; -fx-padding: 20;" prefWidth="180" alignment="CENTER">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 28; -fx-font-weight: bold;" text="0" fx:id="totalUsersLabel" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 14;" text="المستخدمين" />
+                    </VBox>
+                    <VBox styleClass="dashboard-card" style="-fx-background-color: #FF9800; -fx-background-radius: 10; -fx-padding: 20;" prefWidth="180" alignment="CENTER">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 28; -fx-font-weight: bold;" text="0" fx:id="totalFamiliesLabel" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 14;" text="إجمالي العائلات" />
+                    </VBox>
+                    <VBox styleClass="dashboard-card" style="-fx-background-color: #9C27B0; -fx-background-radius: 10; -fx-padding: 20;" prefWidth="180" alignment="CENTER">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 28; -fx-font-weight: bold;" text="0" fx:id="familiesServedLabel" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 14;" text="العائلات المستفيدة" />
+                    </VBox>
+                    <VBox styleClass="dashboard-card" style="-fx-background-color: #f44336; -fx-background-radius: 10; -fx-padding: 20;" prefWidth="180" alignment="CENTER">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 28; -fx-font-weight: bold;" text="0" fx:id="familiesNotServedLabel" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 14;" text="العائلات غير المستفيدة" />
+                    </VBox>
+                </children>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

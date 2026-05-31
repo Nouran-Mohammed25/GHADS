@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AidDistributionFormController">
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #9C27B0;" text="تسجيل مساعدة جديدة" />
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+    
+    <TitledPane animated="false" text="البحث عن عائلات مستحقة" expanded="true">
+        <VBox spacing="10">
+            <HBox spacing="10">
+                <Button onAction="#searchMostVulnerable" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="🔴 الأكثر تضرراً (HIGH)" />
+                <Button onAction="#searchNotServed" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="⚪ لم تحصل على مساعدة" />
+            </HBox>
+            
+            <TableView fx:id="familyTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="50" text="الرقم" />
+                    <TableColumn fx:id="colNationalId" prefWidth="120" text="الرقم القومي" />
+                    <TableColumn fx:id="colFamilyName" prefWidth="150" text="اسم العائلة" />
+                    <TableColumn fx:id="colPhone" prefWidth="120" text="الهاتف" />
+                    <TableColumn fx:id="colVulnerability" prefWidth="100" text="مستوى الضعف" />
+                </columns>
+            </TableView>
+        </VBox>
+    </TitledPane>
+    
+    <TitledPane animated="false" text="بيانات المساعدة">
+        <GridPane hgap="15" vgap="15" style="-fx-padding: 20;">
+            <Label text="العائلة:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="familyCombo" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250" />
+            
+            <Label text="نوع المساعدة:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+<ComboBox fx:id="aidTypeCombo" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250" />
+            
+            <Label text="تاريخ التوزيع:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <DatePicker fx:id="distributionDate" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250" />
+            
+            <Label text="ملاحظات:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextArea fx:id="notesArea" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250" prefHeight="80" />
+            
+            <HBox spacing="10" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                <Button onAction="#saveDistribution" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="💾 حفظ المساعدة" />
+                <Button onAction="#resetForm" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="🔄 إعادة تعيين" />
+            </HBox>
+        </GridPane>
+    </TitledPane>
+</VBox>
